@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Willy Jaranilla | Web Portfolio</title>
   <link rel="icon" type="image/png" href="profile/profilepic.png" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>">
 </head>
 
 <body>
@@ -32,7 +32,7 @@
         </div>
         <div class="job-title stagger-item stagger-4">BSIT Student \ Full-Stack Developer</div>
         <div class="header-actions stagger-item stagger-5">
-          <a href="pdf/JARANILLA CV.pdf" target="_blank"
+          <a href="pdf/JARANILLA CV.pdf?v=<?= filemtime('pdf/JARANILLA CV.pdf') ?>" target="_blank"
             class="btn btn-primary" id="btn-resume">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -555,7 +555,7 @@
   </section>
 
   <footer class="footer" id="footer">
-    <p>&copy; 2026 Willy Jaranilla. All rights reserved.</p>
+    <p>&copy; <?php echo date('Y'); ?> Willy Jaranilla. All rights reserved.</p>
   </footer>
 
   <div class="techstack-modal" id="techstack-modal">
@@ -571,7 +571,7 @@
       </div>
     </div>
     <footer class="footer">
-      <p>&copy; 2026 Willy Jaranilla. All rights reserved.</p>
+      <p>&copy; <?php echo date('Y'); ?> Willy Jaranilla. All rights reserved.</p>
     </footer>
   </div>
 
@@ -589,7 +589,7 @@
     </div>
     <footer class="footer">
       <p>&copy;
-        2026 Willy Jaranilla. All rights reserved.
+        <?php echo date('Y'); ?> Willy Jaranilla. All rights reserved.
       </p>
     </footer>
   </div>
@@ -618,7 +618,7 @@
     <div class="gallery-modal-hint">Use arrow keys to navigate &bull; ESC to close</div>
   </div>
   </script>
-  <script src="script.js"></script>
+  <script src="script.js?v=<?php echo time(); ?>"></script>
 </body>
 
 </html>
