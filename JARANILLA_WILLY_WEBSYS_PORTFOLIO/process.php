@@ -38,26 +38,26 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 try {
     $stmt = $conn->prepare("INSERT INTO contacts (name, email, message, created_at) VALUES (:name, :email, :message, NOW())");
-    
+
     $stmt->bindParam(':name', $name);
     $stmt->bindParam(':email', $email);
     $stmt->bindParam(':message', $message);
     
     if ($stmt->execute()) {
         echo json_encode([
-            'success' => true, 
+            'success' => true,
             'message' => 'Thank you! Your message has been sent.'
         ]);
     } else {
         echo json_encode([
-            'success' => false, 
+            'success' => false,
             'error' => 'Failed to send message.'
         ]);
     }
-} catch(PDOException $e) {
+} catch (PDOException $e) {
     http_response_code(500);
     echo json_encode([
-        'success' => false, 
+        'success' => false,
         'error' => 'Database error: ' . $e->getMessage()
     ]);
 }
