@@ -349,8 +349,8 @@ body.dark-mode img[src*="Prisma"] {
 .theme-toggle:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px var(--bg-main),
-    0 0 0 4px var(--primary-color);
+    0 0 0 2px #ffffff,
+    0 0 0 4px #3b99fc;
 }
 
 .theme-toggle .toggle-thumb {
