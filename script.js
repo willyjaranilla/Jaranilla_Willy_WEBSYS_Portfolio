@@ -288,13 +288,13 @@ function initGalleryScroll() {
   leftBtn.addEventListener("click", () => {
     const item = track.querySelector(".gallery-item");
     const itemWidth = item ? item.offsetWidth + 14 : 234;
-    track.scrollBy({ left: -(itemWidth + 20), behavior: "smooth" });
+    track.scrollBy({ left: -itemWidth, behavior: "smooth" });
   });
 
   rightBtn.addEventListener("click", () => {
     const item = track.querySelector(".gallery-item");
     const itemWidth = item ? item.offsetWidth + 14 : 234;
-    track.scrollBy({ left: itemWidth + 20, behavior: "smooth" });
+    track.scrollBy({ left: itemWidth, behavior: "smooth" });
   });
 
   track.addEventListener("scroll", updateGalleryScrollButtons);
