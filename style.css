@@ -342,11 +342,11 @@ body.dark-mode img[src*="Prisma"] {
   align-items: center;
   padding: 2px;
   transition: background var(--transition);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.theme-toggle:focus,
-.theme-toggle:focus-visible,
-.theme-toggle:active {
+.theme-toggle:active,
+.theme-toggle:focus {
   outline: none;
   box-shadow:
     0 0 0 2px #ffffff,
