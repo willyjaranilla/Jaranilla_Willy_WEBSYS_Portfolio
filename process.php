@@ -42,7 +42,7 @@ try {
     $stmt->bindParam(':name', $name);
     $stmt->bindParam(':email', $email);
     $stmt->bindParam(':message', $message);
-    
+
     if ($stmt->execute()) {
         echo json_encode([
             'success' => true,
