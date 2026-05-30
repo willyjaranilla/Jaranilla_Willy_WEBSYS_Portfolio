@@ -419,6 +419,18 @@ function initContactForm() {
     }
 
     try {
+      try {
+        await fetch('process.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+      } catch (dbError) {
+        console.warn("Local DB not available:", dbError);
+      }
+
       await emailjs.send("service_vsortjc", "template_kos81ee", {
         from_name: formData.name,
         from_email: formData.email,
