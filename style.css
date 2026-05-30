@@ -344,18 +344,13 @@ body.dark-mode img[src*="Prisma"] {
   transition: background var(--transition);
 }
 
-.theme-toggle:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 2px #ffffff,
-    0 0 0 4px #3b99fc;
-}
-
+.theme-toggle:hover,
+.theme-toggle:focus,
 .theme-toggle:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px #ffffff,
-    0 0 0 4px #3b99fc;
+    0 0 0 2px var(--bg-main),
+    0 0 0 4px var(--primary-color);
 }
 
 .theme-toggle .toggle-thumb {
@@ -1642,7 +1637,7 @@ body.dark-mode .techstack-modal-back img {
   bottom: 24px;
   right: 24px;
   padding: 14px 24px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-weight: 500;
   font-size: 0.95rem;
   color: #ffffff;
@@ -1679,7 +1674,7 @@ body.dark-mode .toast {
   }
 }
 
-/* Staggered Fade-Up Animations */
+
 @keyframes staggerFadeUp {
   0% {
     opacity: 0;
@@ -1756,11 +1751,9 @@ body.dark-mode .toast {
   animation-delay: 1s;
 }
 
-/* =============================================
-   RESPONSIVE DESIGN — ALL DEVICES
-   ============================================= */
 
-/* ---- Large Tablets / Small Laptops (max 1024px) ---- */
+
+
 @media (max-width: 1024px) {
   .page-grid {
     padding: var(--space-lg);
@@ -1788,7 +1781,7 @@ body.dark-mode .toast {
   }
 }
 
-/* ---- Tablets / iPad (max 900px) ---- */
+
 @media (max-width: 900px) {
   .page-grid {
     grid-template-columns: 1fr;
@@ -1853,7 +1846,7 @@ body.dark-mode .toast {
   }
 }
 
-/* ---- Mobile Landscape / Tablets Portrait (max 768px) ---- */
+
 @media (max-width: 768px) {
   :root {
     --space-xl: 24px;
@@ -1966,7 +1959,7 @@ body.dark-mode .toast {
   }
 }
 
-/* ---- Mobile Phones (max 480px) ---- */
+
 @media (max-width: 480px) {
   :root {
     --space-lg: 16px;
@@ -2093,7 +2086,7 @@ body.dark-mode .toast {
   }
 }
 
-/* ---- Small Phones (max 375px — iPhone SE, older Androids) ---- */
+
 @media (max-width: 375px) {
   .header-title {
     font-size: 1.1rem;
@@ -2127,3 +2120,4 @@ body.dark-mode .toast {
     font-size: 1.3rem;
   }
 }
+

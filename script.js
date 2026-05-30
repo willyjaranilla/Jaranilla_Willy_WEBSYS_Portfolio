@@ -12,19 +12,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initWordStagger() {
   const containers = document.querySelectorAll(".word-animate");
-  containers.forEach(container => {
+  containers.forEach((container) => {
     let globalIndex = 1;
-    
+
     function wrapWords(node) {
       if (node.nodeType === Node.TEXT_NODE) {
         const text = node.textContent;
         if (!text.trim()) return;
-        
-        // Split by whitespace but keep the whitespace
+
         const tokens = text.split(/(\s+)/);
         const fragment = document.createDocumentFragment();
-        
-        tokens.forEach(token => {
+
+        tokens.forEach((token) => {
           if (token.trim()) {
             const span = document.createElement("span");
             span.className = "stagger-word";
@@ -36,14 +35,14 @@ function initWordStagger() {
             fragment.appendChild(document.createTextNode(token));
           }
         });
-        
+
         node.parentNode.replaceChild(fragment, node);
       } else if (node.nodeType === Node.ELEMENT_NODE) {
-        Array.from(node.childNodes).forEach(child => wrapWords(child));
+        Array.from(node.childNodes).forEach((child) => wrapWords(child));
       }
     }
-    
-    Array.from(container.childNodes).forEach(child => wrapWords(child));
+
+    Array.from(container.childNodes).forEach((child) => wrapWords(child));
   });
 }
 
@@ -420,22 +419,15 @@ function initContactForm() {
     }
 
     try {
-      const response = await fetch("process.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await emailjs.send("service_vsortjc", "template_kos81ee", {
+        from_name: formData.name,
+        from_email: formData.email,
+        message: formData.message,
+        reply_to: formData.email,
       });
 
-      const data = await response.json();
-
-      if (data.success) {
-        showToast(data.message, "success");
-        form.reset();
-      } else {
-        showToast(data.error || "Failed to send message.", "error");
-      }
+      showToast("Message sent successfully!", "success");
+      form.reset();
     } catch (err) {
       console.error(err);
       showToast("An error occurred while sending the message.", "error");
