@@ -420,12 +420,12 @@ function initContactForm() {
 
     try {
       try {
-        await fetch('process.php', {
-          method: 'POST',
+        await fetch("http://localhost/JARANILLA_WILLY_WEBSYS_PORTFOLIO/process.php", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(formData),
         });
       } catch (dbError) {
         console.warn("Local DB not available:", dbError);
