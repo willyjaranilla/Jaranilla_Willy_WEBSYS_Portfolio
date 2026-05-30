@@ -776,7 +776,6 @@ body:not(.dark-mode) .achievements-list li:hover {
 }
 
 .project-links {
-  margin-top: auto;
   padding-top: 1.5rem;
   display: flex;
   gap: 1rem;
@@ -863,6 +862,7 @@ body:not(.dark-mode) .achievements-list li:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: auto;
   margin-bottom: var(--space-md);
 }
 
