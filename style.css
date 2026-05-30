@@ -344,7 +344,6 @@ body.dark-mode img[src*="Prisma"] {
   transition: background var(--transition);
 }
 
-.theme-toggle:hover,
 .theme-toggle:focus,
 .theme-toggle:focus-visible,
 .theme-toggle:active {
