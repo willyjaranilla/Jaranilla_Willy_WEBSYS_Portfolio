@@ -346,7 +346,8 @@ body.dark-mode img[src*="Prisma"] {
 
 .theme-toggle:hover,
 .theme-toggle:focus,
-.theme-toggle:focus-visible {
+.theme-toggle:focus-visible,
+.theme-toggle:active {
   outline: none;
   box-shadow:
     0 0 0 2px #ffffff,
@@ -1674,7 +1675,6 @@ body.dark-mode .toast {
   }
 }
 
-
 @keyframes staggerFadeUp {
   0% {
     opacity: 0;
@@ -1751,9 +1751,6 @@ body.dark-mode .toast {
   animation-delay: 1s;
 }
 
-
-
-
 @media (max-width: 1024px) {
   .page-grid {
     padding: var(--space-lg);
@@ -1780,7 +1777,6 @@ body.dark-mode .toast {
     padding: 0 var(--space-lg);
   }
 }
-
 
 @media (max-width: 900px) {
   .page-grid {
@@ -1845,7 +1841,6 @@ body.dark-mode .toast {
     padding: 0 var(--space-md);
   }
 }
-
 
 @media (max-width: 768px) {
   :root {
@@ -1958,7 +1953,6 @@ body.dark-mode .toast {
     padding: 0 var(--space-sm);
   }
 }
-
 
 @media (max-width: 480px) {
   :root {
@@ -2079,13 +2073,14 @@ body.dark-mode .toast {
   .prev-modal {
     left: 8px;
   }
-  .next-modal { right: 8px; }
+  .next-modal {
+    right: 8px;
+  }
 
   .projects-section {
     padding: 0 4px;
   }
 }
-
 
 @media (max-width: 375px) {
   .header-title {
@@ -2120,4 +2115,3 @@ body.dark-mode .toast {
     font-size: 1.3rem;
   }
 }
-
