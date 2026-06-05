@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Willy Jaranilla | Web Portfolio</title>
   <link rel="icon" type="image/png" href="profile/profilepic.png" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 
 <body>
@@ -15,7 +15,7 @@
       <img src="profile/profilepic.png" alt="Willy Jaranilla" class="profile-img stagger-item stagger-1" />
       <div class="header-info">
         <div class="header-title-wrapper stagger-item stagger-2">
-          <h1 class="header-title">Willy L. Jaranilla III</h1>
+          <h1 class="header-title">Willy Jaranilla III</h1>
           <svg aria-label="Verified" fill="#1d9bf0" height="30" role="img" viewBox="0 0 40 40" width="30">
             <path
               d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.969.854-1.24 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z">
@@ -32,7 +32,7 @@
         </div>
         <div class="job-title stagger-item stagger-4">BSIT Student \ Full-Stack Developer</div>
         <div class="header-actions stagger-item stagger-5">
-          <a href="#contact" class="btn btn-secondary" id="btn-email">
+          <a href="#contact" class="btn btn-primary" id="btn-email">
             <img src="icons/Google Mail.svg" alt="Email" style="width: 14px; height: 14px;">
             Send Email
           </a>
@@ -194,259 +194,72 @@
       </div>
     </div>
 
-    <div class="card" id="nontechstack">
-      <div class="section-title">
-        Skills
+    <div class="card" id="projects">
+      <div class="section-header-flex">
+        <div class="section-title">Recent Projects</div>
+        <button class="view-all-btn" id="view-all-projects">
+          View All
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
       </div>
-      <div id="nontechstack-container">
-        <div class="skills-bento">
-          <div class="skill-card bento-large stagger-item stagger-1">
-            <div class="skill-name">Problem Solving</div>
-            <p class="skill-desc">I break down complex issues into manageable parts and methodically apply technical
-              troubleshooting to find efficient lasting solutions</p>
-          </div>
-          <div class="skill-card stagger-item stagger-2">
-            <div class="skill-name">Teamwork</div>
-          </div>
-          <div class="skill-card stagger-item stagger-3">
-            <div class="skill-name">Adaptability</div>
-          </div>
-          <div class="skill-card stagger-item stagger-4">
-            <div class="skill-name">Communication</div>
-          </div>
-          <div class="skill-card stagger-item stagger-5">
-            <div class="skill-name">Time Management</div>
-          </div>
-          <div class="skill-card stagger-item stagger-6">
-            <div class="skill-name">Analytical Thinking</div>
-          </div>
-        </div>
+      <div class="projects-grid" id="projects-grid">
+        <a href="https://aura-wj.vercel.app" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">AURA WJ</h3>
+          <p class="project-desc">Interactive 3D digital ecosystem</p>
+          <span class="project-site-link">aura-wj.vercel.app</span>
+        </a>
+
+        <a href="https://lokalkape-ph.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">Lokal Kape PH</h3>
+          <p class="project-desc">Local coffee platform</p>
+          <span class="project-site-link">lokalkape-ph.vercel.app</span>
+        </a>
+
+        <a href="https://nexuslms.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">NexusLMS</h3>
+          <p class="project-desc">Integrated academic platform</p>
+          <span class="project-site-link">nexuslms.vercel.app</span>
+        </a>
+
+        <a href="https://tresifyshop.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">TresifyShop</h3>
+          <p class="project-desc">Custom Online retail platform</p>
+          <span class="project-site-link">tresifyshop.vercel.app</span>
+        </a>
+
+        <a href="https://tracker-fitlog.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">FitLog</h3>
+          <p class="project-desc">Full-stack fitness and sports tracker</p>
+          <span class="project-site-link">tracker-fitlog.vercel.app</span>
+        </a>
+
+        <a href="https://stiadvertisementsurveyform.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">STI Advertisement Survey</h3>
+          <p class="project-desc">Interactive data collection interface</p>
+          <span class="project-site-link">stiadvertisementsurveyform.vercel.app</span>
+        </a>
       </div>
     </div>
-
-    <div class="card full-width" id="achievements">
+    <div class="card" id="certificates">
       <div class="section-title">
-        Achievements
+        Certificates
       </div>
-      <ul class="achievements-list">
-        <li class="stagger-item stagger-1">
-          <div class="timeline-content">
-            <div class="timeline-role">Champion in Codefest</div>
-            <div class="timeline-company">STI Fairview Tagisan ng Talino</div>
-          </div>
-          <div class="timeline-year">2026</div>
-        </li>
-        <li class="stagger-item stagger-2">
-          <div class="timeline-content">
-            <div class="timeline-role">Advanced Database Expert</div>
-            <div class="timeline-company">Advanced Database Systems</div>
-          </div>
-          <div class="timeline-year">2025</div>
-        </li>
-        <li class="stagger-item stagger-3">
-          <div class="timeline-content">
-            <div class="timeline-role">Java Fundamentals</div>
-            <div class="timeline-company">Computer Programming 2</div>
-          </div>
-          <div class="timeline-year">2024</div>
-        </li>
-      </ul>
+      <div class="projects-grid" style="grid-template-columns: 1fr;">
+        <a href="certificate/certificate_javafundamentals.pdf" target="_blank" rel="noopener noreferrer" class="project-card minimal-card">
+          <h3 class="project-title">Java Fundamentals</h3>
+          <p class="project-desc">Oracle Academy</p>
+        </a>
+        <div class="project-card minimal-card">
+          <h3 class="project-title">Advance Database Expert</h3>
+          <p class="project-desc">STI College Fairview</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <section class="projects-section" id="projects">
-    <div class="section-header-flex">
-      <h2 class="section-title">Recent Projects</h2>
-      <button class="view-all-btn" id="view-all-projects">
-        View All
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      </button>
-    </div>
-    <div class="projects-grid" id="projects-grid">
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/aurawj.png" alt="AURA WJ" class="project-img" loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">AURA WJ</h3>
-          <p class="project-desc">Interactive 3D digital ecosystem</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/TypeScript.svg" alt="Typescript">Typescript</span>
-            <span class="project-tag"><img src="icons/React.svg" alt="React">React</span>
-            <span class="project-tag"><img src="icons/Next.js.svg" alt="Next.js">Next.js</span>
-            <span class="project-tag"><img src="icons/Tailwind CSS.svg" alt="Tailwind CSS">Tailwind CSS</span>
-            <span class="project-tag"><img src="icons/Supabase.svg" alt="Supabase">Supabase</span>
-            <span class="project-tag"><img src="icons/Vite.js.svg" alt="Vite">Vite.js</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/auraWJ" target="_blank" rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/kape.png" alt="Kape" class="project-img" loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">Kape</h3>
-          <p class="project-desc">Local coffee e-commerce platform</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/TypeScript.svg" alt="Typescript">Typescript</span>
-            <span class="project-tag"><img src="icons/Tailwind CSS.svg" alt="Tailwind CSS">Tailwind CSS</span>
-            <span class="project-tag"><img src="icons/Next.js.svg" alt="Next.js">Next.js</span>
-            <span class="project-tag"><img src="icons/PostgreSQL.svg" alt="PostgreSQL">PostgreSQL</span>
-            <span class="project-tag"><img src="icons/Supabase.svg" alt="Supabase">Supabase</span>
-            <span class="project-tag"><img src="icons/Prisma.svg" alt="Prisma">Prisma</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/Kape" target="_blank" rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/nexuslms.png" alt="NexusLMS" class="project-img" loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">NexusLMS</h3>
-          <p class="project-desc">Integrated academic management platform</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/TypeScript.svg" alt="Typescript">Typescript</span>
-            <span class="project-tag"><img src="icons/React.svg" alt="React">React</span>
-            <span class="project-tag"><img src="icons/Tailwind CSS.svg" alt="Tailwind CSS">Tailwind CSS</span>
-            <span class="project-tag"><img src="icons/Node.js.svg" alt="Node.js">Node.js</span>
-            <span class="project-tag"><img src="icons/Supabase.svg" alt="Supabase">Supabase</span>
-            <span class="project-tag"><img src="icons/PostgreSQL.svg" alt="PostgreSQL">PostgreSQL</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/enrollmentsystem" target="_blank" rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/fitlog.png" alt="FitLog" class="project-img" loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">FitLog</h3>
-          <p class="project-desc">Full-stack fitness and sports tracker</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/TypeScript.svg" alt="Typescript">Typescript</span>
-            <span class="project-tag"><img src="icons/React.svg" alt="React">React</span>
-            <span class="project-tag"><img src="icons/Node.js.svg" alt="Node.js">Node.js</span>
-            <span class="project-tag"><img src="icons/Supabase.svg" alt="Supabase">Supabase</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/Fitness-Sports-Logger" target="_blank" rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/tresifyshop.png" alt="TresifyShop" class="project-img" loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">TresifyShop</h3>
-          <p class="project-desc">Custom online retail platform</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/HTML5.svg" alt="HTML">HTML5</span>
-            <span class="project-tag"><img src="icons/CSS3.svg" alt="CSS">CSS3</span>
-            <span class="project-tag"><img src="icons/JavaScript.svg" alt="Javascript">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/TresifyShop" target="_blank" rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img-wrapper">
-          <img src="projects/stiadvertisementsurvey.png" alt="STI Advertisement Survey" class="project-img"
-            loading="lazy" />
-        </div>
-        <div class="project-body">
-          <h3 class="project-title">STI Advertisement Survey</h3>
-          <p class="project-desc">Interactive data collection interface</p>
-          <div class="project-tags">
-            <span class="project-tag"><img src="icons/HTML5.svg" alt="HTML">HTML5</span>
-            <span class="project-tag"><img src="icons/CSS3.svg" alt="CSS">CSS3</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/TraderTres/STIAdvertisementSurveyForm" target="_blank"
-              rel="noopener noreferrer">
-              <img src="icons/GitHub.svg" alt="GitHub" width="18" height="18">
-              Repository
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="reflection-section" id="reflection">
-    <div class="section-title">Reflection</div>
-    <div class="editorial-layout">
-      <div class="editorial-quote-container stagger-item stagger-1">
-        <h2 class="editorial-quote">
-          Learning about Web Systems and Technologies has been like discovering a superpower.
-        </h2>
-      </div>
-      <div class="editorial-content word-animate">
-        <p class="reflection-text">
-          Before I started this subject, I only knew how to look at websites. I would click on buttons, watch videos, or
-          look at online websites but I never knew how any of it actually worked. Now, I know the secret behind the
-          screen.
-        </p>
-        <p class="reflection-text">
-          In Web Systems and Technologies, I learned that building a website is like playing with digital building
-          blocks. We use different computer languages to make everything come to life. First, there is
-          <strong>HTML</strong> which acts like the skeleton or the frame of a house. It holds all the words, boxes, and
-          pictures together. Then, we use <strong>CSS</strong>. If <strong>HTML</strong> is the skeleton,
-          <strong>CSS</strong> is the paint and decorations. It makes everything look beautiful with dark colors,
-          glowing effects, and neat designs.
-        </p>
-        <p class="reflection-text">
-          Finally, there are languages like <strong>JavaScript</strong> and <strong>PHP</strong>. These are the brain
-          and memory of the website. They are the reason why clicking a button actually does something like adding an
-          item to a shopping cart or saving a user's information.
-        </p>
-        <p class="reflection-text">
-          The most exciting part of this class was building real things. Instead of just reading books, I created my own
-          working systems from scratch. I made an online ordering system where people could browse items, and a place to
-          track inventory. It felt like magic. I would type special words and symbols, and suddenly a real working
-          website would appear.
-        </p>
-        <p class="reflection-text">
-          Of course, it was not always easy. Sometimes, my website would break because I forgot a tiny symbol or
-          misspelled one word. I had to act like a detective searching through lines of code to find that mistake. It
-          taught me patience. Every time I solved the puzzle, I felt really proud. This class changed how I see the
-          internet. I am now ready to build the future.
-        </p>
-      </div>
-    </div>
-  </section>
 
   <section class="gallery-section" id="gallery">
     <h2 class="section-title">
@@ -599,13 +412,56 @@
     <button class="modal-nav-btn next-modal" id="gallery-modal-next">&#10095;</button>
     <div class="gallery-modal-hint">Use arrow keys to navigate &bull; ESC to close</div>
   </div>
+  
+  <div class="chatbot-container">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <img src="gallery/7.jpg" alt="Willy Jaranilla">
+          <div>
+            <h4>Chat with Willy</h4>
+            <span class="online-status"><span class="dot"></span> Online</span>
+          </div>
+        </div>
+        <button class="close-chat-btn" id="close-chat-btn">&times;</button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="chat-message bot-message">
+          <img src="gallery/7.jpg" alt="Willy Jaranilla" class="chat-avatar">
+          <div class="message-content-wrapper">
+            <span class="message-author">Willy Jaranilla</span>
+            <div class="message-content">
+              <p>Hi there! 👋🏼 Thanks for visiting my website. Feel free to ask me anything about programming, web development, or my experiences in tech. Let me know how I can help!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-footer">
+        <div class="chat-input-wrapper">
+          <input type="text" id="chat-input" placeholder="Type a message..." maxlength="1000">
+          <button id="chat-send-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+        <div class="chat-footer-text">
+          <span>Ask me about programming, web dev, or tech!</span>
+          <span id="chat-char-count">0/1000</span>
+        </div>
+      </div>
+    </div>
+    <button class="chat-toggle-btn" id="chat-toggle-btn">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 10h.01"></path><path d="M12 10h.01"></path><path d="M16 10h.01"></path></svg>
+      Chat with Willy
+    </button>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script>
     (function () {
       emailjs.init("MEcDQ26HaAUD96Lte");
     })();
   </script>
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 
-</html>
+</html> 

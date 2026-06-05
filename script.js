@@ -8,7 +8,23 @@ document.addEventListener("DOMContentLoaded", () => {
   initGalleryModal();
   initContactForm();
   initWordStagger();
+  initChatbot();
 });
+
+function lockScroll() {
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.paddingRight = `${scrollbarWidth}px`;
+  const chatbot = document.querySelector('.chatbot-container');
+  if (chatbot) chatbot.style.transform = `translateX(-${scrollbarWidth}px)`;
+  document.body.style.overflow = "hidden";
+}
+
+function unlockScroll() {
+  document.body.style.paddingRight = "";
+  const chatbot = document.querySelector('.chatbot-container');
+  if (chatbot) chatbot.style.transform = "";
+  document.body.style.overflow = "";
+}
 
 function initWordStagger() {
   const containers = document.querySelectorAll(".word-animate");
@@ -128,7 +144,7 @@ function initTechStackModal() {
 
   const openModal = () => {
     modal.classList.add("active");
-    document.body.style.overflow = "hidden";
+    lockScroll();
   };
 
   const closeModal = () => {
@@ -157,7 +173,7 @@ function initTechStackModal() {
     setTimeout(() => {
       modal.classList.remove("active");
       modal.classList.remove("closing");
-      document.body.style.overflow = "";
+      unlockScroll();
     }, 400);
   };
 
@@ -177,7 +193,7 @@ function initProjectsModal() {
   btn.addEventListener("click", () => {
     modalBody.innerHTML = projectsContainer.innerHTML;
     modal.classList.add("active");
-    document.body.style.overflow = "hidden";
+    lockScroll();
   });
 
   closeBtn.addEventListener("click", () => {
@@ -206,7 +222,7 @@ function initProjectsModal() {
     setTimeout(() => {
       modal.classList.remove("active");
       modal.classList.remove("closing");
-      document.body.style.overflow = "";
+      unlockScroll();
       modalBody.innerHTML = "";
     }, 400);
   });
@@ -228,7 +244,7 @@ function initProjectPreviewModal() {
       ) {
         projectPreviewImg.src = e.target.src;
         projectPreviewModal.classList.add("active");
-        document.body.style.overflow = "hidden";
+        lockScroll();
       }
     });
 
@@ -244,7 +260,7 @@ function initProjectPreviewModal() {
         techstackModal && techstackModal.classList.contains("active");
 
       if (!isProjectsOpen && !isTechstackOpen) {
-        document.body.style.overflow = "";
+        unlockScroll();
       }
     };
 
@@ -341,7 +357,7 @@ function initGalleryModal() {
       currentIndex = index;
       updateModalContent(currentIndex);
       modal.classList.add("active");
-      document.body.style.overflow = "hidden";
+      lockScroll();
     });
   });
 
@@ -365,7 +381,7 @@ function initGalleryModal() {
 
   const closeModal = () => {
     modal.classList.remove("active");
-    document.body.style.overflow = "";
+    unlockScroll();
   };
 
   closeBtn.addEventListener("click", closeModal);
@@ -450,5 +466,117 @@ function initContactForm() {
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     }
+  });
+}
+
+function initChatbot() {
+  const toggleBtn = document.getElementById("chat-toggle-btn");
+  const closeBtn = document.getElementById("close-chat-btn");
+  const chatWindow = document.getElementById("chat-window");
+  const chatInput = document.getElementById("chat-input");
+  const chatSendBtn = document.getElementById("chat-send-btn");
+  const charCount = document.getElementById("chat-char-count");
+  const chatBody = document.getElementById("chat-body");
+
+  if (!toggleBtn || !chatWindow) return;
+
+  toggleBtn.addEventListener("click", () => {
+    chatWindow.classList.toggle("active");
+    if (chatWindow.classList.contains("active")) {
+      chatInput.focus();
+    }
+  });
+
+  closeBtn.addEventListener("click", () => {
+    chatWindow.classList.remove("active");
+  });
+
+  chatInput.addEventListener("input", () => {
+    const len = chatInput.value.length;
+    charCount.textContent = `${len}/1000`;
+  });
+
+  const sendMessage = () => {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Add user message
+    const msgDiv = document.createElement("div");
+    msgDiv.className = "chat-message user-message";
+    msgDiv.innerHTML = `
+      <div class="message-content-wrapper">
+        <span class="message-author">You</span>
+        <div class="message-content">
+          <p>${text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+        </div>
+      </div>
+    `;
+    chatBody.appendChild(msgDiv);
+    chatInput.value = "";
+    charCount.textContent = "0/1000";
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Show typing indicator
+    const typingDiv = document.createElement("div");
+    typingDiv.className = "chat-message bot-message typing-message";
+    typingDiv.innerHTML = `
+      <img src="gallery/7.jpg" alt="Willy Jaranilla" class="chat-avatar">
+      <div class="message-content-wrapper">
+        <span class="message-author">Willy Jaranilla</span>
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    `;
+    chatBody.appendChild(typingDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Fetch response from PHP backend
+    fetch('chat_api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+      typingDiv.remove();
+      const botDiv = document.createElement("div");
+      botDiv.className = "chat-message bot-message";
+      botDiv.innerHTML = `
+        <img src="gallery/7.jpg" alt="Willy Jaranilla" class="chat-avatar">
+        <div class="message-content-wrapper">
+          <span class="message-author">Willy Jaranilla</span>
+          <div class="message-content">
+            <p>${data.reply ? data.reply.replace(/\n/g, "<br>") : "Sorry, I didn't get that."}</p>
+          </div>
+        </div>
+      `;
+      chatBody.appendChild(botDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    })
+    .catch(err => {
+      console.error(err);
+      typingDiv.remove();
+      const botDiv = document.createElement("div");
+      botDiv.className = "chat-message bot-message";
+      botDiv.innerHTML = `
+        <img src="gallery/7.jpg" alt="Willy Jaranilla" class="chat-avatar">
+        <div class="message-content-wrapper">
+          <span class="message-author">System</span>
+          <div class="message-content">
+            <p>Oops! Something went wrong connecting to the server.</p>
+          </div>
+        </div>
+      `;
+      chatBody.appendChild(botDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    });
+  };
+
+  chatSendBtn.addEventListener("click", sendMessage);
+  chatInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") sendMessage();
   });
 }
