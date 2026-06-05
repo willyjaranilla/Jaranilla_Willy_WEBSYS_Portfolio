@@ -401,13 +401,8 @@ function initContactForm() {
     e.preventDefault();
 
     const submitBtn = form.querySelector(".btn-submit");
-    const btnText = submitBtn.querySelector(".btn-text");
-    const originalText = btnText ? btnText.textContent : submitBtn.textContent;
-    if (btnText) {
-      btnText.textContent = "Sending...";
-    } else {
-      submitBtn.textContent = "Sending...";
-    }
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Sending...";
     submitBtn.disabled = true;
 
     const formData = {
@@ -418,24 +413,23 @@ function initContactForm() {
 
     if (!formData.name || !formData.email || !formData.message) {
       showToast("Please fill in all required fields.", "error");
-      if (btnText) {
-        btnText.textContent = originalText;
-      } else {
-        submitBtn.textContent = originalText;
-      }
+      submitBtn.textContent = originalText;
       submitBtn.disabled = false;
       return;
     }
 
     try {
       try {
-        await fetch("http://localhost/JARANILLA_WILLY_WEBSYS_PORTFOLIO/process.php", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
+        await fetch(
+          "http://localhost/JARANILLA_WILLY_WEBSYS_PORTFOLIO/process.php",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
           },
-          body: JSON.stringify(formData),
-        });
+        );
       } catch (dbError) {
         console.warn("Local DB not available:", dbError);
       }
@@ -453,11 +447,7 @@ function initContactForm() {
       console.error(err);
       showToast("An error occurred while sending the message.", "error");
     } finally {
-      if (btnText) {
-        btnText.textContent = originalText;
-      } else {
-        submitBtn.textContent = originalText;
-      }
+      submitBtn.textContent = originalText;
       submitBtn.disabled = false;
     }
   });
