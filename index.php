@@ -8,7 +8,7 @@ function minify_html($buffer)
 }
 ob_start("minify_html");
 
-include 'index.html';
+include 'home.html';
 
 ob_end_flush();
 ?>
