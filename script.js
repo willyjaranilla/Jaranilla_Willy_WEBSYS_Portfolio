@@ -401,8 +401,13 @@ function initContactForm() {
     e.preventDefault();
 
     const submitBtn = form.querySelector(".btn-submit");
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = "Sending...";
+    const btnText = submitBtn.querySelector(".btn-text");
+    const originalText = btnText ? btnText.textContent : submitBtn.textContent;
+    if (btnText) {
+      btnText.textContent = "Sending...";
+    } else {
+      submitBtn.textContent = "Sending...";
+    }
     submitBtn.disabled = true;
 
     const formData = {
@@ -413,7 +418,11 @@ function initContactForm() {
 
     if (!formData.name || !formData.email || !formData.message) {
       showToast("Please fill in all required fields.", "error");
-      submitBtn.textContent = originalText;
+      if (btnText) {
+        btnText.textContent = originalText;
+      } else {
+        submitBtn.textContent = originalText;
+      }
       submitBtn.disabled = false;
       return;
     }
@@ -444,7 +453,11 @@ function initContactForm() {
       console.error(err);
       showToast("An error occurred while sending the message.", "error");
     } finally {
-      submitBtn.textContent = originalText;
+      if (btnText) {
+        btnText.textContent = originalText;
+      } else {
+        submitBtn.textContent = originalText;
+      }
       submitBtn.disabled = false;
     }
   });
