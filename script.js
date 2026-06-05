@@ -288,13 +288,22 @@ function initGalleryScroll() {
   if (!track || !leftBtn || !rightBtn) return;
 
   const updateGalleryScrollButtons = () => {
-    if (track.scrollLeft <= 10) {
+    const atStart = track.scrollLeft <= 10;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 10;
+
+    // Only disable left if truly at start AND there's scrollable content
+    if (atStart) {
       leftBtn.classList.add("disabled");
     } else {
       leftBtn.classList.remove("disabled");
     }
 
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+    // Only disable right if truly at end AND there's scrollable content
+    if (atEnd && track.scrollWidth > track.clientWidth) {
+      rightBtn.classList.add("disabled");
+    } else if (track.scrollWidth <= track.clientWidth) {
+      // No scrollable content at all — keep both visible but faded
+      leftBtn.classList.add("disabled");
       rightBtn.classList.add("disabled");
     } else {
       rightBtn.classList.remove("disabled");
@@ -316,7 +325,31 @@ function initGalleryScroll() {
   track.addEventListener("scroll", updateGalleryScrollButtons);
   window.addEventListener("resize", updateGalleryScrollButtons);
 
+  // Wait for images to load before evaluating button state
+  const images = track.querySelectorAll("img");
+  let loadedCount = 0;
+  const totalImages = images.length;
+
+  if (totalImages === 0) {
+    updateGalleryScrollButtons();
+    return;
+  }
+
+  images.forEach((img) => {
+    if (img.complete) {
+      loadedCount++;
+      if (loadedCount === totalImages) updateGalleryScrollButtons();
+    } else {
+      img.addEventListener("load", () => {
+        loadedCount++;
+        if (loadedCount === totalImages) updateGalleryScrollButtons();
+      });
+    }
+  });
+
+  // Also run immediately and after a short delay as fallback
   updateGalleryScrollButtons();
+  setTimeout(updateGalleryScrollButtons, 500);
 }
 
 function initGalleryModal() {
