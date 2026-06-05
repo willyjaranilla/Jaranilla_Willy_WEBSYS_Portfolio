@@ -534,7 +534,7 @@ function initChatbot() {
     chatBody.scrollTop = chatBody.scrollHeight;
 
     // Fetch response from PHP backend
-    fetch("api/chat_api.php", {
+    fetch("chat_api.php", {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: text })
