@@ -1085,6 +1085,7 @@ body.dark-mode .editorial-content .reflection-text {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 10;
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--border-color);
   border-radius: 0;
@@ -2185,7 +2186,7 @@ body.dark-mode .toast {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: transform 0.2s;
 }
 
@@ -2194,12 +2195,24 @@ body.dark-mode .toast {
 }
 
 @keyframes chat-icon-wave {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(-15deg); }
-  40% { transform: rotate(10deg); }
-  60% { transform: rotate(-15deg); }
-  80% { transform: rotate(10deg); }
-  100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-15deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-15deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 .chat-toggle-btn svg {
@@ -2214,14 +2227,15 @@ body.dark-mode .toast {
   pointer-events: none;
   transform: translateY(20px) scale(0.95);
   transform-origin: bottom right;
-  transition: opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-              transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-              visibility 0.3s;
+  transition:
+    opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    visibility 0.3s;
   width: 400px;
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   margin-bottom: 10px;
   flex-direction: column;
   overflow: hidden;
@@ -2233,9 +2247,10 @@ body.dark-mode .toast {
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0) scale(1);
-  transition: opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-              transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-              visibility 0s;
+  transition:
+    opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    visibility 0s;
 }
 
 .chat-header {
@@ -2361,12 +2376,22 @@ body.dark-mode .toast {
   animation: typing-bounce 1.4s infinite ease-in-out both;
 }
 
-.typing-dot:nth-child(1) { animation-delay: -0.32s; }
-.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
 
 @keyframes typing-bounce {
-  0%, 80%, 100% { transform: scale(0); }
-  40% { transform: scale(1); }
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
 }
 
 .chat-message.user-message .message-content {
@@ -2432,21 +2457,3 @@ body.dark-mode .toast {
   font-size: 0.75rem;
   color: #111;
 }
-
- / *   R e s p o n s i v e   C h a t   W i d g e t   * / 
- @ m e d i a   ( m a x - w i d t h :   6 0 0 p x )   { 
-     . c h a t b o t - c o n t a i n e r   { 
-         l e f t :   1 0 p x ; 
-         r i g h t :   1 0 p x ; 
-         b o t t o m :   1 0 p x ; 
-     } 
-     . c h a t - w i n d o w   { 
-         w i d t h :   1 0 0 % ; 
-     } 
-     . c h a t - b o d y   { 
-         h e i g h t :   5 0 v h ; 
-         m a x - h e i g h t :   4 0 0 p x ; 
-     } 
- } 
- 
- 
