@@ -65,7 +65,7 @@ curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
 
 $response = curl_exec($ch);
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+
 
 if ($httpCode >= 200 && $httpCode < 300) {
     $responseData = json_decode($response, true);
