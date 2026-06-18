@@ -3597,4 +3597,7 @@ color:#9ca3af}
   .footer {
     padding-bottom: 80px;
   }
+  #projects-grid .project-card:nth-child(n+2) {
+    display: none;
+  }
 }
