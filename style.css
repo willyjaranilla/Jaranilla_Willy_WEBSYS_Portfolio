@@ -3202,6 +3202,8 @@ border-radius:0;
 
 max-width:85%;
 
+width:fit-content;
+
 font-size:.9rem;
 
 color:#111;
@@ -3486,7 +3488,7 @@ padding-right:16px}
 
 .chat-message.user-message .message-content  {
 
-max-width:fit-content}
+max-width:85%}
 
 body.dark-mode .chat-toggle-btn  {
 
