@@ -2054,6 +2054,10 @@ grid-template-columns:1fr}
 
 grid-template-columns:1fr}
 
+#projects-grid .project-card:not(:first-child)  {
+
+display:none}
+
 }
 
 .project-preview-modal  {
