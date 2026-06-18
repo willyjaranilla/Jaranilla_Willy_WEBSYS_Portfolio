@@ -3020,7 +3020,7 @@ transform-origin:bottom right;
 
 transition:opacity .3s cubic-bezier(.175, .885, .32, 1.275),transform .3s cubic-bezier(.175, .885, .32, 1.275),visibility .3s;
 
-width:450px;
+width:360px;
 
 max-width:100%;
 
@@ -3188,6 +3188,10 @@ margin-bottom:4px;
 
 font-weight:600}
 
+.chat-message.bot-message .message-content-wrapper  {
+
+align-items:flex-start}
+
 .chat-message.user-message .message-content-wrapper  {
 
 align-items:flex-end}
@@ -3201,8 +3205,6 @@ padding:12px;
 border-radius:0;
 
 max-width:85%;
-
-width:fit-content;
 
 font-size:.9rem;
 
