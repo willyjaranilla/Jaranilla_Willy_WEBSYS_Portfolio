@@ -3024,7 +3024,7 @@ width:450px;
 
 max-width:100%;
 
-max-height:calc(100dvh - 100px);
+max-height:calc(100dvh - 190px);
 
 background:#fff;
 
@@ -3132,7 +3132,7 @@ color:#666}
 
 padding:20px 8px;
 
-height:420px;
+height:550px;
 
 flex:1;
 
