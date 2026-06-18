@@ -3176,7 +3176,7 @@ flex-direction:column;
 
 min-width:0;
 
-max-width:100%}
+max-width:85%}
 
 .message-author  {
 
@@ -3203,8 +3203,6 @@ background:#f3f4f6;
 padding:12px;
 
 border-radius:0;
-
-max-width:85%;
 
 font-size:.9rem;
 
@@ -3490,7 +3488,7 @@ padding-right:16px}
 
 .chat-message.user-message .message-content  {
 
-max-width:85%}
+}
 
 body.dark-mode .chat-toggle-btn  {
 
