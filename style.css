@@ -3020,7 +3020,7 @@ transform-origin:bottom right;
 
 transition:opacity .3s cubic-bezier(.175, .885, .32, 1.275),transform .3s cubic-bezier(.175, .885, .32, 1.275),visibility .3s;
 
-width:400px;
+width:450px;
 
 max-width:100%;
 
@@ -3132,7 +3132,7 @@ color:#666}
 
 padding:20px 8px;
 
-height:350px;
+height:420px;
 
 flex:1;
 
