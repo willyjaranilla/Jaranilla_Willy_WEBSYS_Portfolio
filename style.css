@@ -1842,7 +1842,7 @@ object-fit:contain}
 
 text-align:center;
 
-padding:24px;
+padding:24px 24px 100px 24px;
 
 color:var(--bw-text);
 
@@ -2922,9 +2922,9 @@ font-size:1.3rem}
 
 position:fixed;
 
-bottom:20px;
+bottom:30px;
 
-right:20px;
+right:30px;
 
 z-index:99999;
 
@@ -3586,10 +3586,17 @@ body.dark-mode .chat-footer-text  {
 
 color:#9ca3af}
 
+@media (max-width: 768px) {
+  .chatbot-container {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
 @media (max-width: 480px) {
   .chatbot-container {
     left: 16px;
     right: 16px;
-    bottom: 16px;
+    bottom: 20px;
   }
 }
